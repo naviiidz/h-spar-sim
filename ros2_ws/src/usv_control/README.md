@@ -144,7 +144,7 @@ Example workflow:
 
 ```bash
 source /opt/ros/$ROS_DISTRO/setup.bash
-cd ~/h-spar-sim/ros2_ws
+cd ros2_ws
 colcon build --packages-select usv_control --symlink-install --merge-install
 source install/setup.bash
 ros2 launch usv_control usv_bringup.launch.py

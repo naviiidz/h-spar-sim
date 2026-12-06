@@ -7,8 +7,9 @@ import meshio
 
 # --- 1. Load VTU files ---
 print("--- Loading VTU files ---")
-directory_path = '../velocity_fields/sydney_regatta/raw/Velocity2d'
-output_folder = './lookup_tables/sydney_regatta'
+HERE = os.path.dirname(os.path.abspath(__file__))
+directory_path = os.path.join(HERE, '..', 'velocity_fields', 'sydney_regatta', 'raw', 'Velocity2d')
+output_folder = os.path.join(HERE, 'lookup_tables', 'sydney_regatta')
 
 vtu_files = []
 loaded_vtu_data = []

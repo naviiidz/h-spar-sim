@@ -25,6 +25,7 @@ This project simulates an autonomous surface vehicle in a water environment with
 | [`lagrangian_sim`](lagrangian_sim/README.md) | Command-line particle simulation |
 | [`rrt-star-planners`](rrt-star-planners/README.md) | Global planners: RRT\*, VF-RRT\* and SVF-RRT\* |
 | [`tools/post_processing`](tools/post_processing/README.md) | Trajectory plots and metrics |
+| [`data`](data/README.md) | Planned paths, USV trajectories, metrics and sampling results of the paper |
 
 ## Prerequisites
 
@@ -40,11 +41,11 @@ This project simulates an autonomous surface vehicle in a water environment with
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/naviiidz/h-spar-sim.git ~/h-spar-sim
-cd ~/h-spar-sim
+git clone https://github.com/naviiidz/h-spar-sim.git
+cd h-spar-sim
 ```
 
-The ROS2 nodes look for the repository in `~/h-spar-sim`. If it is elsewhere, set `HSPAR_ROOT`:
+The ROS2 nodes find the repository from their install folder or the working directory. If the workspace is installed elsewhere, set `HSPAR_ROOT`:
 
 ```bash
 export HSPAR_ROOT=/path/to/h-spar-sim
@@ -101,7 +102,7 @@ Source `ros2_ws/install/setup.bash` in every new terminal. Run the commands belo
 
 ### Step 0: Prepare a Velocity Field and Particles
 
-Velocity fields and particle trajectories are not stored in the repository. Create them once:
+Velocity fields and particle trajectories are not stored in the repository. Create them once. The meshes and solver settings of the paper's fields are in `meshes/` (see [`data/README.md`](data/README.md)).
 
 1. Compute a velocity field with the [flow generator](tools/flow_generator/README.md): `tools/flow_generator/launch.sh`. It is written to `velocity_fields/<name>/`.
 2. Open the field in the [particle simulator](tools/particle_simulator/README.md): `python3 tools/particle_simulator/app.py`. **Crop the spin-up** writes `velocity_fields/<name>_from<T>s`, which starts after the spin-up.

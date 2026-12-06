@@ -11,6 +11,19 @@ import numpy as np
 
 from pathlib import Path
 
+
+def find_repo_root() -> Path:
+    """H-SPAR repository: $HSPAR_ROOT, else the first parent folder of this file or of the
+    working directory that contains tools/particle_simulator."""
+    if os.environ.get('HSPAR_ROOT'):
+        return Path(os.environ['HSPAR_ROOT']).expanduser()
+    for start in (Path(__file__).resolve(), Path.cwd()):
+        for folder in (start, *start.parents):
+            if (folder / 'tools' / 'particle_simulator' / 'engine.py').is_file():
+                return folder
+    return Path.cwd()
+
+
 class DragQueryServer(Node):
     def __init__(self):
         super().__init__('drag_query_server')
@@ -28,8 +41,7 @@ class DragQueryServer(Node):
         # field time = field_time_offset_s + Gazebo time; use the same offset as the
         # particle_sampling node's particle_time_offset_s when the particles were
         # generated on this field from its t = 0.
-        repo_root = Path(os.environ.get('HSPAR_ROOT', str(Path.home() / 'h-spar-sim')))
-        self.declare_parameter('repo_root', str(repo_root))
+        self.declare_parameter('repo_root', str(find_repo_root()))
         self.declare_parameter('field', 'sydney_regatta_roi_from1326s')
         self.declare_parameter('field_time_offset_s', 1200.0)
         # False: no current (VRX baseline); the service then returns zero velocity.
@@ -61,9 +73,7 @@ class DragQueryServer(Node):
         """Load robot configuration from YAML file"""
         # Try multiple locations
         possible_paths = [
-            os.path.join(self.package_dir, 'velocity_field_lookup', 'robot_config.yaml'),
             os.path.join(os.path.dirname(__file__), 'robot_config.yaml'),
-            '/opt/ros/jazzy/lib/velocity_field_lookup/robot_config.yaml',
         ]
         
         config_file = None

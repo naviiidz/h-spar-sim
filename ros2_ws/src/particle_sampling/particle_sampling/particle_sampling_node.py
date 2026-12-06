@@ -20,6 +20,18 @@ from visualization_msgs.msg import Marker, MarkerArray
 from builtin_interfaces.msg import Duration
 
 
+def find_repo_root() -> Path:
+    """H-SPAR repository: $HSPAR_ROOT, else the first parent folder of this file or of the
+    working directory that contains tools/particle_simulator."""
+    if os.environ.get('HSPAR_ROOT'):
+        return Path(os.environ['HSPAR_ROOT']).expanduser()
+    for start in (Path(__file__).resolve(), Path.cwd()):
+        for folder in (start, *start.parents):
+            if (folder / 'tools' / 'particle_simulator' / 'engine.py').is_file():
+                return folder
+    return Path.cwd()
+
+
 @dataclass(frozen=True)
 class ParticleSample:
     particle_id: int
@@ -41,7 +53,7 @@ class ParticleSamplingNode(Node):
         super().__init__('particle_sampling_node')
 
         self.declare_parameter('pose_topic', '/wamv/simple_pose')
-        repo_root = Path(os.environ.get('HSPAR_ROOT', str(Path.home() / 'h-spar-sim')))
+        repo_root = find_repo_root()
         self.declare_parameter(
             'csv_path',
             str(repo_root / 'lagrangian_sim/outputs/sydney_regatta/sydney_regatta_lagrangian_particle_trajectories.csv'),

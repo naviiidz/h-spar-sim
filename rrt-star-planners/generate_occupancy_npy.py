@@ -104,7 +104,8 @@ def create_occupancy_grid(polygon_coords, resolution=5.0):
     return occupancy_grid, (min_x, min_y), resolution
 
 # Main
-geo_file = '../meshes/sydney_regatta/water_polygon.geo'
+HERE = os.path.dirname(os.path.abspath(__file__))
+geo_file = os.path.join(HERE, '..', 'meshes', 'sydney_regatta', 'water_polygon.geo')
 points, edges = parse_geo_file(geo_file)
 polygon_coords = edges_to_polygon_coords(points, edges)
 
@@ -114,7 +115,7 @@ grid, origin, resolution = create_occupancy_grid(polygon_coords, resolution=5.0)
 map_name = "sydney_regatta_results"
 
 # Save occupancy grid
-output_dir = f'lookup_tables/{map_name}'
+output_dir = os.path.join(HERE, 'lookup_tables', map_name)
 os.makedirs(output_dir, exist_ok=True)
 
 # Save as NPY (for computation)

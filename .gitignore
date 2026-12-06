@@ -33,6 +33,9 @@ ros2_ws/src/usv_planners/state_*.csv
 ros2_ws/src/usv_planners/test1-output/
 lagrangian_sim/outputs/
 
+# Local paths of the flow generator
+tools/flow_generator/local.env
+
 # Editor and OS files
 .DS_Store
 Thumbs.db

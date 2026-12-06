@@ -10,6 +10,7 @@ from __future__ import annotations
 
 
 from collections import deque
+from pathlib import Path
 from typing import Deque, Optional, Tuple
 import pickle
 
@@ -23,8 +24,8 @@ _ap = argparse.ArgumentParser(add_help=False)
 _ap.add_argument("--map", default="sydney_regatta", help="folder in lookup_tables/")
 map_name = _ap.parse_known_args()[0].map
 
-LOOKUP_FOLDER = f"./lookup_tables/{map_name}"
-OUTPUT_DIR = f"./lookup_tables/{map_name}"
+LOOKUP_FOLDER = str(Path(__file__).resolve().parent / "lookup_tables" / map_name)
+OUTPUT_DIR = LOOKUP_FOLDER
 
 
 def load_vector_field(folder: str = LOOKUP_FOLDER) -> Tuple[Tuple[RegularGridInterpolator, RegularGridInterpolator], Tuple[float, float, float, float]]:

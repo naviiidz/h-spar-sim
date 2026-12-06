@@ -33,7 +33,7 @@ def parse():
         matplotlib.use("Agg")
     if args.seed is not None:
         np.random.seed(args.seed)
-    lookup = f"./lookup_tables/{args.map}"
+    lookup = f"{os.path.dirname(os.path.abspath(__file__))}/lookup_tables/{args.map}"
     output = f"{lookup}/output"
     os.makedirs(output, exist_ok=True)
     suffix = "" if args.seed is None else f"_seed{args.seed}"

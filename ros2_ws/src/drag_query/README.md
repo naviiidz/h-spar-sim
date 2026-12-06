@@ -25,7 +25,7 @@ The velocity is interpolated linearly within each triangle of the mesh and linea
 | `field` | folder in `velocity_fields/` | `sydney_regatta_roi_from1326s` |
 | `field_time_offset_s` | field time when the Gazebo clock reads 0 | 1200 |
 | `current_enabled` | `false`: return zero velocity (VRX baseline) | `true` |
-| `repo_root` | repository folder | `$HSPAR_ROOT`, else `~/h-spar-sim` |
+| `repo_root` | repository folder | `$HSPAR_ROOT`, else found from the install folder or the working directory |
 
 ## Running
 

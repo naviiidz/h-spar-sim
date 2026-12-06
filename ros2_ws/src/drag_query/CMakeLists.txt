@@ -20,7 +20,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 
 # Install Python modules
 install(DIRECTORY drag_query
-  DESTINATION lib/python3.12/site-packages/
+  DESTINATION ${PYTHON_INSTALL_DIR}
 )
 
 # Install Python executables

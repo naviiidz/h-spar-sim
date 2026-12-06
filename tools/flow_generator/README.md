@@ -15,9 +15,14 @@ The output uses the same per-map layout as the rest of H-SPAR, so `tools/vtu_con
 tools/flow_generator/launch.sh
 ```
 
-`launch.sh` runs the UI with the Firedrake virtual environment and sets `PETSC_DIR` /
-`PETSC_ARCH`. Export `FIREDRAKE_VENV` and `PETSC_DIR` (and `PETSC_ARCH` if it is not
-`arch-firedrake-default`) first, so that they point to your own installation.
+`launch.sh` runs the UI with the Firedrake virtual environment. Export `FIREDRAKE_VENV` and
+`PETSC_DIR` first (and `PETSC_ARCH` if it is not `arch-firedrake-default`), or put them in
+`tools/flow_generator/local.env`, which git ignores:
+
+```bash
+FIREDRAKE_VENV=/path/to/venv-firedrake
+PETSC_DIR=/path/to/petsc
+```
 
 ## Steps
 

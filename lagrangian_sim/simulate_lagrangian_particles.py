@@ -27,8 +27,6 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-codex")
-
 import matplotlib
 
 matplotlib.use("Agg")
