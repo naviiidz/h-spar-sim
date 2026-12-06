@@ -1,61 +1,38 @@
 # drag_query
 
-A ROS2 package for querying water drag forces on marine vehicles using velocity field lookup.
+A ROS2 service that returns the water current velocity at the vehicle.
 
-## Overview
-
-The `drag_query` package provides a service to calculate drag forces acting on a marine vehicle given its position, orientation, and a water velocity field. It uses an HDF5 database containing pre-computed velocity fields and applies directional drag coefficients in x and y directions.
-
-## Features
-
-- **Velocity Field Lookup**: Queries velocity data from HDF5 database
-- **Directional Drag Calculation**: Applies separate drag coefficients for longitudinal (x) and lateral (y) directions
-- **Configurable Parameters**: Load robot properties and drag parameters from YAML config
-- **ROS2 Service**: Provides `get_drag_force` service for drag force queries
+The drag itself is not computed here. The current is sent to Gazebo, where the patched VRX `SimpleHydrodynamics` plugin applies the hull damping to the velocity relative to the water. The service keeps its original name, `get_drag_force`.
 
 ## Service Definition
 
-**Service**: `get_drag_force`
+**Service**: `get_drag_force` (`drag_query/srv/GetDragForce`)
 
 **Request**:
-- `float64 timestamp` - Time index for velocity field query
-- `float64 x` - Robot x position (meters)
-- `float64 y` - Robot y position (meters)
-- `float64 theta` - Robot heading angle (radians)
+- `float64 timestamp` - Gazebo time (s)
+- `float64 x`, `float64 y` - Vehicle position, world frame (m)
+- `float64 theta` - Vehicle heading (rad), not used
 
 **Response**:
-- `float64 fx` - Drag force in x-direction (Newtons)
-- `float64 fy` - Drag force in y-direction (Newtons)
-- `float64 torque` - Rotational torque (currently set to 0)
+- `float64 vx`, `float64 vy` - Current velocity, world frame (m/s)
 
-## Configuration
+The velocity is interpolated linearly within each triangle of the mesh and linearly in time, with the same reader as the particles (`tools/particle_simulator/engine.py`). It is zero outside the mesh. After the end of the field, the last snapshot is held.
 
-Edit `robot_config.yaml` to customize:
+## Parameters
 
-```yaml
-robot_width: 2.0        # Robot width (meters)
-robot_length: 3.0       # Robot length (meters)
-water_density: 1025.0   # Seawater density (kg/m³)
-cx: 0.8                 # Longitudinal drag coefficient
-cy: 1.2                 # Lateral drag coefficient
-Ax: 3.0                 # Reference area x-direction (m²)
-Ay: 6.0                 # Reference area y-direction (m²)
-```
+| Parameter | Meaning | Default |
+|---|---|---|
+| `field` | folder in `velocity_fields/` | `sydney_regatta_roi_from1326s` |
+| `field_time_offset_s` | field time when the Gazebo clock reads 0 | 1200 |
+| `current_enabled` | `false`: return zero velocity (VRX baseline) | `true` |
+| `repo_root` | repository folder | `$HSPAR_ROOT`, else `~/h-spar-sim` |
 
 ## Running
 
 ```bash
 # Start the server
-ros2 run drag_query drag_query_server.py
+ros2 run drag_query drag_query_server.py --ros-args -p field:=<field>
 
 # Call the service (in another terminal)
-ros2 service call /get_drag_force drag_query/srv/GetDragForce "{timestamp: 200.0, x: -400.0, y: 300.0, theta: 0.0}"
+ros2 service call /get_drag_force drag_query/srv/GetDragForce "{timestamp: 200.0, x: -160.0, y: 210.0, theta: 0.0}"
 ```
-
-## Drag Force Formula
-
-Drag forces are calculated in the robot body frame:
-- **X-direction**: `Fx = -0.5 * cx * ρ * Ax * vx * |vx|`
-- **Y-direction**: `Fy = -0.5 * cy * ρ * Ay * vy * |vy|`
-
-Then transformed back to the world frame based on robot orientation.

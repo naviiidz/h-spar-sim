@@ -118,7 +118,7 @@ Usage with explicit files:
 
 ```bash
 python3 tools/post_processing/trajectory_metrics.py \
-  python3 trajectory_metrics.py  data/svf-rrt
+  <robot_trajectory.csv> <goal_sequence.csv>
 ```
 
 The upstream cost uses velocity lookup files from:

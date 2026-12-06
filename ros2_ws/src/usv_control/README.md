@@ -111,11 +111,6 @@ ros2 launch usv_control usv_bringup.launch.py
 - `world_name` (default: sydney_regatta)
 
 
-**Usage**:
-```bash
-ros2 launch usv_control _usv_velocity_controller.launch.py
-```
-
 ---
 
 ### `multi_usv_bringup.launch.py` (Multi-robot)
@@ -149,7 +144,7 @@ Example workflow:
 
 ```bash
 source /opt/ros/$ROS_DISTRO/setup.bash
-cd /home/navid/h-spar-sim/ros2_ws
+cd ~/h-spar-sim/ros2_ws
 colcon build --packages-select usv_control --symlink-install --merge-install
 source install/setup.bash
 ros2 launch usv_control usv_bringup.launch.py

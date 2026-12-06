@@ -16,7 +16,8 @@ tools/flow_generator/launch.sh
 ```
 
 `launch.sh` runs the UI with the Firedrake virtual environment and sets `PETSC_DIR` /
-`PETSC_ARCH`. Override `FIREDRAKE_VENV`, `PETSC_DIR` or `PETSC_ARCH` by exporting them first.
+`PETSC_ARCH`. Export `FIREDRAKE_VENV` and `PETSC_DIR` (and `PETSC_ARCH` if it is not
+`arch-firedrake-default`) first, so that they point to your own installation.
 
 ## Steps
 
@@ -81,5 +82,5 @@ If the run fails with `cannot open shared object file`, PETSc cannot find a syst
 built against. Install Firedrake's system packages:
 
 ```bash
-sudo apt install $(python3 /home/navid/h-spar-test/Hspar-backup/particle_backend/firedrake-configure --show-system-packages)
+sudo apt install $(python3 firedrake-configure --show-system-packages)
 ```
